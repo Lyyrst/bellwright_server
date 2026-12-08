@@ -104,10 +104,12 @@ for s in settings:
     label = s.get("label", "")
     kind = s.get("kind", "")
     extra = ""
-    if "options" in s and s["options"]:
-        extra = f" | options: {s[\"options\"]}"
+    if s.get("options"):
+        opts = s["options"]
+        extra = f" | options: {opts}"
     elif "min" in s or "max" in s:
-        extra = f" | range: [{s.get(\"min\")} .. {s.get(\"max\")}]"
+        smin, smax = s.get("min"), s.get("max")
+        extra = f" | range: [{smin} .. {smax}]"
     print(f"{key:<35} = {str(val):<12} ({label or kind}{extra})")
 ' <<< "${RESP}"
         else
