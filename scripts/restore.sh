@@ -54,8 +54,9 @@ if [[ ! -f "${ARCHIVE_PATH}" ]]; then
     exit 1
 fi
 
-# Verify archive integrity and expected structure
-if ! tar -tzf "${ARCHIVE_PATH}" | grep -q "^SaveGames/"; then
+# Verify archive integrity and expected structure (avoid SIGPIPE with pipefail + grep -q)
+ARCHIVE_LIST="$(tar -tzf "${ARCHIVE_PATH}")"
+if ! grep -qE "^(\./)?SaveGames/" <<< "${ARCHIVE_LIST}"; then
     echo "[restore] ERROR: Archive does not contain SaveGames/: ${ARCHIVE_PATH}" >&2
     exit 1
 fi
