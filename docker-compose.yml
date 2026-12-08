@@ -1,0 +1,19 @@
+services:
+  bellwright:
+    build: .
+    container_name: bellwright-server
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${GAME_PORT:-7777}:${GAME_PORT:-7777}/udp"
+      - "${QUERY_PORT:-27015}:${QUERY_PORT:-27015}/udp"
+      - "${PING_PORT:-27016}:${PING_PORT:-27016}/udp"
+    volumes:
+      - ./data:/data
+    stop_grace_period: 30s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
