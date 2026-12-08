@@ -59,17 +59,19 @@ Ou en passant directement l'archive :
 ```
 *(Le script arrête le conteneur, crée un snapshot de sécurité `pre-restore-*.tar.gz` des saves actuelles, restaure l'archive puis relance le serveur.)*
 
-## Administration & paramètres de la partie à chaud
-
-Si `MIST_ADMIN_PORT` et `MIST_ADMIN_SECRET` sont définis dans `.env`, le script `scripts/admin.sh` permet de piloter le serveur en direct (sans exposer le port admin sur Internet) :
+## CLI unifiée (`scripts/bw.sh`)
 
 ```bash
-./scripts/admin.sh status                    # Joueurs, uptime, RAM, tickrate
-./scripts/admin.sh settings                  # Lister tous les paramètres de la partie
-./scripts/admin.sh set <clé> <valeur>        # Modifier un paramètre à chaud + saveworld
-./scripts/admin.sh save                      # Forcer une sauvegarde immédiate
-./scripts/admin.sh broadcast "Pause 5 min!"  # Envoyer un message en jeu
-./scripts/admin.sh shutdown                  # Sauvegarder et arrêter proprement
+./scripts/bw.sh                        # Affiche l'aide
+./scripts/bw.sh admin status           # Joueurs, uptime, RAM, tickrate
+./scripts/bw.sh admin settings         # Lister tous les paramètres de la partie
+./scripts/bw.sh admin set <clé> <val>  # Modifier un paramètre à chaud + saveworld
+./scripts/bw.sh admin broadcast "Hi!"  # Envoyer un message en jeu
+./scripts/bw.sh backup                 # Sauvegarde immédiate (rotation 7 jours)
+./scripts/bw.sh restore                # Restauration interactive (avec snapshot pre-restore)
+./scripts/bw.sh restart                # Sauvegarde + redémarrage du conteneur
+./scripts/bw.sh start | stop           # Démarrer / arrêter proprement le conteneur
+./scripts/bw.sh logs [docker]          # Suivre les logs du jeu (ou Docker)
 ```
 
 ## Commandes utiles
