@@ -49,11 +49,15 @@ Activer la sauvegarde quotidienne à 4h00 via `crontab -e` :
 *(Adapter le chemin `/home/debian/bellwright_server` si tu clones ailleurs.)*
 
 ### Restaurer une sauvegarde
+En mode interactif (liste les sauvegardes disponibles) :
 ```bash
-docker compose down
-tar -xzf backups/bellwright-save-YYYY-MM-DD_HH-MM-SS.tar.gz -C data/server/Bellwright/Saved/
-docker compose up -d
+./scripts/restore.sh
 ```
+Ou en passant directement l'archive :
+```bash
+./scripts/restore.sh backups/bellwright-save-YYYY-MM-DD_HH-MM-SS.tar.gz
+```
+*(Le script arrête le conteneur, crée un snapshot de sécurité `pre-restore-*.tar.gz` des saves actuelles, restaure l'archive puis relance le serveur.)*
 
 ## Commandes utiles
 * **Redémarrer & mettre à jour le jeu** : `docker compose restart` (avec `UPDATE_ON_START=true`)
