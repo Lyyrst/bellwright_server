@@ -1,0 +1,1 @@
+0 4 * * * /home/debian/bellwright_server/scripts/backup.sh >> /home/debian/bellwright_server/backups/backup.log 2>&1
