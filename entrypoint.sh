@@ -47,6 +47,7 @@ fi
 # 5. Build launch arguments (matching official Bellwright Server Manager)
 ARGS=(
     "-log"
+    "-LogCmds=LogSteamSocketsAPI Fatal"
     "-SteamServer=1"
     "-SteamGSGameDir=Bellwright"
     "-SteamGSProductName=Bellwright"
