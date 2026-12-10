@@ -19,7 +19,7 @@ Commands:
   restart                    Save world (best-effort) and restart the server container
   start                      Start the server container
   stop                       Save world (best-effort) and stop the server container
-  logs [docker]              Follow game logs (or Docker container logs with 'docker')
+  logs [docker|raw]          Follow game logs filtered (or 'raw' unfiltered / 'docker' container logs)
   help                       Show this help message
 
 Examples:
@@ -66,12 +66,18 @@ case "${CMD}" in
         if [[ "${1:-}" == "docker" ]]; then
             cd "${PROJECT_DIR}"
             docker compose logs -f --tail=100
-        else
+        elif [[ "${1:-}" == "raw" ]]; then
             if [[ ! -f "${GAME_LOG}" ]]; then
                 echo "[bw] Game log not found yet: ${GAME_LOG}" >&2
                 exit 1
             fi
             tail -n 50 -f "${GAME_LOG}"
+        else
+            if [[ ! -f "${GAME_LOG}" ]]; then
+                echo "[bw] Game log not found yet: ${GAME_LOG}" >&2
+                exit 1
+            fi
+            tail -n 200 -f "${GAME_LOG}" | grep --line-buffered -v 'GetAdaptersAddresses'
         fi
         ;;
     help|-h|--help|"")

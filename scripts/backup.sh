@@ -32,3 +32,11 @@ if (( ${#OLD_BACKUPS[@]} > 0 )); then
     rm -f "${OLD_BACKUPS[@]}"
     echo "[backup] Pruned ${#OLD_BACKUPS[@]} old archive(s) (retention=${RETENTION_COUNT})."
 fi
+
+# Prune old rotated Unreal Engine logs (keep only the 3 most recent backups)
+LOG_RETENTION_COUNT="${LOG_RETENTION_COUNT:-3}"
+mapfile -t OLD_LOGS < <(ls -1t "${SAVED_DIR}/Logs"/Bellwright-backup-*.log 2>/dev/null | tail -n +"$((LOG_RETENTION_COUNT + 1))")
+if (( ${#OLD_LOGS[@]} > 0 )); then
+    rm -f "${OLD_LOGS[@]}"
+    echo "[backup] Pruned ${#OLD_LOGS[@]} old rotated log(s) (retention=${LOG_RETENTION_COUNT})."
+fi

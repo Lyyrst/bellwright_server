@@ -44,13 +44,7 @@ if [[ ! -f "${WINEPREFIX}/system.reg" ]]; then
     wineserver -w || true
 fi
 
-# 5. Silence noisy Wine SteamSockets GetAdaptersAddresses spam in Engine.ini
-ENGINE_INI="${SERVER_DIR}/Bellwright/Saved/Config/WindowsServer/Engine.ini"
-if [[ -f "${ENGINE_INI}" ]] && ! grep -q '^LogSteamSocketsAPI=' "${ENGINE_INI}"; then
-    printf '\r\n[Core.Log]\r\nLogSteamSocketsAPI=Off\r\n' >> "${ENGINE_INI}"
-fi
-
-# 6. Build launch arguments (matching official Bellwright Server Manager)
+# 5. Build launch arguments (matching official Bellwright Server Manager)
 ARGS=(
     "-log"
     "-SteamServer=1"
