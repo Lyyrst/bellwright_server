@@ -39,6 +39,7 @@ fi
 if is_true "${UPDATE_ON_START:-true}" || [[ "${FRESH_INSTALL}" == "true" ]]; then
     STEAM_UPDATE_ARGS=(
         +@sSteamCmdForcePlatformType windows
+        +@sSteamCmdForcePlatformBitness 64
         +force_install_dir "${SERVER_DIR}"
         +login anonymous
         +app_update "${STEAM_APP_ID}"
