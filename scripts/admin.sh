@@ -35,6 +35,11 @@ if [[ -z "${MIST_ADMIN_PORT:-}" || -z "${MIST_ADMIN_SECRET:-}" ]]; then
     exit 1
 fi
 
+LOCK_FILE="/tmp/mist_admin.lock"
+exec 4>"${LOCK_FILE}" 2>/dev/null || true
+trap 'exec 3>&- 3<&- 4>&- 2>/dev/null || true' EXIT
+flock -w 8 4 2>/dev/null || true
+
 exec 3<>/dev/tcp/127.0.0.1/"${MIST_ADMIN_PORT}"
 printf '{"secret":"%s"}\n' "${MIST_ADMIN_SECRET}" >&3
 

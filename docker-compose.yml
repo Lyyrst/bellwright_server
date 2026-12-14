@@ -2,13 +2,21 @@ services:
   bellwright:
     build: .
     container_name: bellwright-server
+    init: true
     restart: unless-stopped
     network_mode: host
     env_file:
       - .env
     volumes:
       - ./data:/data
-    stop_grace_period: 30s
+    # Optionnel (noyau Linux 6.14+ avec /dev/ntsync) : décommenter pour activer Wine 11 ntsync
+    # devices:
+    #   - /dev/ntsync:/dev/ntsync
+    stop_grace_period: 45s
+    deploy:
+      resources:
+        limits:
+          memory: ${MEMORY_LIMIT:-10G}
     logging:
       driver: "json-file"
       options:

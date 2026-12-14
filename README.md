@@ -1,6 +1,6 @@
 # Bellwright Dedicated Server (Docker + Wine)
 
-Serveur dédié Bellwright (Steam App ID `4664430`) conteneurisé sur Debian 13 (`debian:trixie-slim`) avec SteamCMD et Wine 10.
+Serveur dédié Bellwright (Steam App ID `4664430`) conteneurisé sur Debian 13 (`debian:trixie-slim`) avec SteamCMD et **WineHQ Stable 11.0 64-bit** (headless sans Xvfb, `WINEFSYNC=1`, prêt pour `/dev/ntsync`, healthcheck L7 et arrêt gracieux via l'API Mist).
 
 ## Déploiement sur le VPS (Debian 13)
 
@@ -42,9 +42,9 @@ Tester une sauvegarde manuellement :
 ./scripts/backup.sh
 ```
 
-Activer la sauvegarde quotidienne à 4h00 via `crontab -e` :
+Activer la maintenance quotidienne à 4h00 (annonce + save + arrêt propre + backup à froid + redémarrage) via `crontab -e` :
 ```cron
-0 4 * * * /home/debian/bellwright_server/scripts/backup.sh >> /home/debian/bellwright_server/backups/backup.log 2>&1
+0 4 * * * /home/debian/bellwright_server/scripts/nightly.sh >> /home/debian/bellwright_server/backups/nightly.log 2>&1
 ```
 *(Adapter le chemin `/home/debian/bellwright_server` si tu clones ailleurs.)*
 
@@ -75,5 +75,6 @@ Ou en passant directement l'archive :
 ```
 
 ## Commandes utiles
+* **Appliquer un changement de `.env`** : `docker compose up -d` (et `docker compose up -d --build` après une modification de `Dockerfile`, `entrypoint.sh` ou `healthcheck.sh`)
 * **Redémarrer & mettre à jour le jeu** : `docker compose restart` (avec `UPDATE_ON_START=true`)
-* **Arrêter proprement** : `docker compose down`
+* **Arrêter proprement** : `docker compose down` (déclenche automatiquement `shutdown` + `save` via l'API Mist)
