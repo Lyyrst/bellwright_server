@@ -72,7 +72,7 @@ ENV WINEARCH=win64 \
 WORKDIR /data
 VOLUME ["/data"]
 
-HEALTHCHECK --interval=30s --timeout=10s --start-period=300s --retries=3 \
+HEALTHCHECK --interval=300s --timeout=10s --start-period=300s --retries=3 \
     CMD ["/opt/healthcheck.sh"]
 
 ENTRYPOINT ["/opt/entrypoint.sh"]

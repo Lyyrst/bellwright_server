@@ -112,9 +112,7 @@ fi
 
 # 5. Build UE5 launch arguments
 PLATFORM_MODE="${PLATFORM_MODE:-Steam}"
-MAX_PLAYERS="${MAX_PLAYERS:-8}"
 ARGS=(
-    "Karvenia_08?listen?MaxSessionPlayers=${MAX_PLAYERS}"
     "-PlatformMode=${PLATFORM_MODE}"
     "-ServerName=${SERVER_NAME}"
     "-Port=${GAME_PORT}"
@@ -181,7 +179,7 @@ if [[ -n "${EXTRA_ARGS:-}" ]]; then
 fi
 
 echo "[bellwright] Starting server: ${SERVER_EXE}"
-echo "[bellwright] Name='${SERVER_NAME}' Mode=${PLATFORM_MODE} MaxPlayers=${MAX_PLAYERS} FpsCap=${SERVER_FPS_CAP} PerfThreads=${UE_PERF_THREADS:-true} WorkerThreads=${UE_WORKER_THREADS:-auto}"
+echo "[bellwright] Name='${SERVER_NAME}' Mode=${PLATFORM_MODE} FpsCap=${SERVER_FPS_CAP} PerfThreads=${UE_PERF_THREADS:-true} WorkerThreads=${UE_WORKER_THREADS:-auto}"
 
 # 6. Graceful shutdown via local Mist Admin TCP API (fallback to SIGTERM/SIGKILL)
 admin_shutdown() {
